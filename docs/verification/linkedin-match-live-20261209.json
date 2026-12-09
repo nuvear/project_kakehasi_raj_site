@@ -1,0 +1,170 @@
+[
+  {
+    "path": "/en",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Rajkumar Rajagobalan | About me"
+  },
+  {
+    "path": "/ja",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "ラジクマール・ラジャゴバラン - エグゼクティブプロフィール"
+  },
+  {
+    "path": "/en/experience",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Experience | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/experience",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "職歴 | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/experience/minervia-partners",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "AI Transformation Advisor | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/experience/minervia-partners",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "AI変革アドバイザー | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/experience/capgemini-japan",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Director & Country Head, Digital Engineering and Manufacturing Services (Japan) | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/experience/capgemini-japan",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "ディレクター 兼 日本カントリーヘッド（デジタルエンジニアリング＆製造サービス） | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/experience/capgemini-apac-delivery-gpo",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Senior Director | Head of Delivery & Global Program Office, APAC | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/experience/hcl-eli-lilly-co-innovation-lab",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "General Manager | Eli Lilly Co-Innovation Lab | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/experience/mahindra-satyam-pfizer-japan",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Portfolio Manager & Head of Application Management Services, Pfizer Japan | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/experience/dassault-systemes-delmia",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Senior Consultant, then Assistant Manager, Digital Manufacturing | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/ventures",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Ventures | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/ventures/innuir",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Innuir | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/ventures/innuir",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Innuir | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/ventures/nuvear",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Nuvear | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/ventures/nuvear",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Nuvear | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/ventures/aagnaa",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Aagnaa | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/ventures/aagnaa",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "アーグナー (AAGNAA) | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/en/credentials",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "Credentials and Certifications | Rajkumar Rajagobalan"
+  },
+  {
+    "path": "/ja/credentials",
+    "status": 200,
+    "ok": true,
+    "missing": [],
+    "forbidden": [],
+    "title": "資格・認定 | Rajkumar Rajagobalan"
+  }
+]

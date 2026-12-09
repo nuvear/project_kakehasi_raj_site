@@ -14,8 +14,8 @@ ui_capabilities:
   - timeline
   - related_experience
 company:
-  id: company.capgemini
-  official_name: Capgemini Japan K.K.
-role: Senior Director & Head of Digital Engineering (APAC & Japan)
-start_date: 2020-03
-end_date: 2024-05
+  id: company.capgemini-engineering
+  official_name: Capgemini Engineering
+role: Director & Country Head, Digital Engineering and Manufacturing Services (Japan)
+start_date: 2017-09
+end_date: 2021-06

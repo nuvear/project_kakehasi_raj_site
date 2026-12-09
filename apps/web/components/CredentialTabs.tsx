@@ -22,11 +22,11 @@ function credentialVisualLabel(credential: ProfileCredential) {
     return "Stanford";
   }
 
-  if (credential.issuer.includes("Massachusetts")) {
+  if (credential.issuer.includes("Massachusetts") || credential.issuer.includes("MIT")) {
     return "MIT";
   }
 
-  if (credential.issuer.includes("AWS")) {
+  if (credential.issuer.includes("AWS") || credential.issuer.includes("Amazon Web Services")) {
     return "AWS";
   }
 

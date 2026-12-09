@@ -1,6 +1,6 @@
 ---
 locale: en
-title: Technical Engineer at Y.S Inc
+title: Technical Engineer at Y.S Inc.
 summary: Designed and programmed factory automation systems for electro-ceramics manufacturing in Japan.
 translation_status: published
 last_editorial_review: 2026-06-26

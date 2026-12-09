@@ -15,7 +15,7 @@ ui_capabilities:
   - proof_metrics
 company:
   id: company.hcl-technologies
-  official_name: HCL Technologies
+  official_name: HCLTech
 role: General Manager | Eli Lilly Co-Innovation Lab
 start_date: 2011-04
 end_date: 2013-09
