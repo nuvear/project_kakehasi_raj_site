@@ -1,6 +1,6 @@
 ---
 locale: ja
-title: Y.S Inc テクニカルエンジニア
+title: Y.S Inc. テクニカルエンジニア
 summary: 日本の電気セラミックス製造向けに工場自動化システムを設計・プログラム。
 translation_status: review_required
 last_editorial_review: 2026-06-26
