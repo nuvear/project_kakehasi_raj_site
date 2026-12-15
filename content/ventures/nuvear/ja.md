@@ -1,15 +1,11 @@
 ---
 locale: ja
-title: ヌヴィア・テック (Nuvear Tech)
-summary: バイリンガルの健康分析と同期型ウェアラブルインテリジェンス・プラットフォーム。
-translation_status: approved
-last_editorial_review: 2026-06-24
+title: Nuvear
+summary: 個人のデジタルツインを研究。「この変化は自分の健康にどう影響するか」を不確実性とともに示し、本人とケアチームの意思決定を支援します。
+translation_status: review_required
+last_editorial_review: 2026-12-09
 ---
 
-## HealthKitSync と ヌヴィア
+## 創業者兼取締役
 
-ウェアラブルデータ（Apple Health、Garmin、Fitbit）を実行可能な実用的パーソナライズ健康指標へと相関させる、次世代の分散型ヘルス・インテリジェンス・プラットフォーム「HealthKitSync」を開発するためにNuvearを設立しました。
-
-### 主なマイルストーン
-- iOS HealthKitデータを安全に同期するためのクリーンなAPIアダプターを確立。
-- 生体情報の指標を視覚化するプライベート・ダッシュボードを構築。
+Nuvear（創業者兼取締役、2025年10月〜現在）: 個人のデジタルツインを研究。「この変化は自分の健康にどう影響するか」を不確実性とともに示し、本人とケアチームの意思決定を支援します。
