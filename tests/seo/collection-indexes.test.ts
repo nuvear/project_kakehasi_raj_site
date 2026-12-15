@@ -105,8 +105,11 @@ describe("sitemap lists collection indexes", () => {
 
     for (const locale of ["en", "ja"]) {
       for (const index of indexes) {
+        // English /apps redirects to the Atlas page in the new theme.
+        if (locale === "en" && index === "/apps") continue;
         expect(urls).toContain(`https://www.rajagobalan.com/${locale}${index}`);
       }
     }
+    expect(urls).toContain("https://www.rajagobalan.com/en/apps/atlas");
   });
 });

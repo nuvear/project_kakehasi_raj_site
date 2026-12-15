@@ -3,6 +3,10 @@ import { getDatabase } from "@kakehashi/db";
 import { getEntityRoute, type PublicLocale } from "@/lib/entity-routes";
 import { PUBLIC_LOCALES, SITE_ORIGIN } from "@/lib/i18n";
 import { isLiveMarketingEntity } from "@/lib/marketing-entities";
+import { RR_ENGLISH_ONLY_ROUTES } from "@/lib/rr-routes";
+
+/** English URLs that redirect elsewhere (see next.config.ts). */
+const REDIRECTED_PATHS = new Set(["/en/apps", "/en/frameworks/enterprise-ai-transformation"]);
 
 /** Locale-prefixed marketing indexes and docs that are not content entities. */
 const EXTRA_LOCALE_PATHS = [
@@ -76,6 +80,7 @@ export async function getMarketingSitemapEntries(): Promise<
   }
 
   const localized = [...paths]
+    .filter((pathname) => !REDIRECTED_PATHS.has(pathname))
     .sort((a, b) => a.localeCompare(b))
     .map((pathname) => {
       const locale = pathname.split("/").filter(Boolean)[0] as PublicLocale;
@@ -90,6 +95,10 @@ export async function getMarketingSitemapEntries(): Promise<
 
   return [
     ...localized,
+    ...RR_ENGLISH_ONLY_ROUTES.map((pathname) => ({
+      url: absoluteUrl(pathname),
+      alternates: { languages: { en: absoluteUrl(pathname) } },
+    })),
     ...NON_LOCALE_PATHS.map((pathname) => ({ url: absoluteUrl(pathname) })),
   ];
 }
