@@ -40,7 +40,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/apps/web/public ./apps/web/public
 
 RUN test -f content/insights/enterprise-ai-reference-guide/en.md \
   && test -f content/apps/ai-transformation-command-center/en.md \
-  && test ! -d content/content
+  && test ! -d content/content \
+  && test -f apps/web/rr-content/en.json
 
 USER nextjs
 

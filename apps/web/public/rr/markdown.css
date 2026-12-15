@@ -1,0 +1,9 @@
+/* Markdown pages (privacy, terms, full reference guide) inside the new theme. */
+.rr-md .markdown-article{max-width:760px}
+.rr-md h1{font-size:clamp(28px,3vw,36px);margin:0 0 18px}
+.rr-md h4{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-size:18px;font-weight:600;margin:24px 0 8px}
+.rr-md ul.markdown-list{list-style:none;padding:0;margin:4px 0 20px;display:grid;gap:8px}
+.rr-md ul.markdown-list li{position:relative;padding-left:26px}
+.rr-md ul.markdown-list li::before{content:"";position:absolute;left:2px;top:.62em;width:9px;height:9px;background:var(--red);transform:rotate(45deg)}
+.rr-md a{color:var(--red);text-underline-offset:3px}
+.rr-md hr{border:0;border-top:1px solid var(--line);margin:36px 0}
