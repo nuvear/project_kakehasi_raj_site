@@ -183,7 +183,7 @@ export default function InsightsCatalogueClient({ locale, items }: Props) {
     count: category.key === "All"
       ? items.length
       : items.filter((item) => item.entity.type === category.key).length
-  }));
+  })).filter((category) => category.key === "All" || category.count > 0);
 
   return (
     <div className="catalogue-page">

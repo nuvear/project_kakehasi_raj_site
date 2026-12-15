@@ -14,6 +14,9 @@ const EXTRA_LOCALE_PATHS = [
   "/apps",
 ] as const;
 
+/** Public sub-sites without a locale prefix. /diary stays out (sign-in, disallowed in robots). */
+const NON_LOCALE_PATHS = ["/using-ai-well", "/100days"] as const;
+
 function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}${path}`;
 }
@@ -67,7 +70,7 @@ export async function getMarketingSitemapEntries(): Promise<
     }
   }
 
-  return [...paths]
+  const localized = [...paths]
     .sort((a, b) => a.localeCompare(b))
     .map((pathname) => {
       const locale = pathname.split("/").filter(Boolean)[0] as PublicLocale;
@@ -79,4 +82,9 @@ export async function getMarketingSitemapEntries(): Promise<
         },
       };
     });
+
+  return [
+    ...localized,
+    ...NON_LOCALE_PATHS.map((pathname) => ({ url: absoluteUrl(pathname) })),
+  ];
 }

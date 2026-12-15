@@ -71,6 +71,9 @@ describe("marketing XML sitemap", () => {
       "https://www.rajagobalan.com/ja/frameworks/enterprise-ai-transformation",
     );
     expect(urls).toContain("https://www.rajagobalan.com/en/apps/atlas");
+    expect(urls).toContain("https://www.rajagobalan.com/using-ai-well");
+    expect(urls).toContain("https://www.rajagobalan.com/100days");
+    expect(urls.some((url) => url.includes("/diary"))).toBe(false);
     expect(urls).toContain("https://www.rajagobalan.com/ja/apps/atlas");
     expect(urls.some((url) => url.includes("ai-transformation-command-center"))).toBe(false);
     expect(urls).toContain(
