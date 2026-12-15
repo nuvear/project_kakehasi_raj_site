@@ -18,12 +18,14 @@ describe("collection index listings", () => {
     const enHrefs = en.map((item) => item.href);
     const jaHrefs = ja.map((item) => item.href);
 
+    expect(enHrefs).toContain("/en/experience/minervia-partners");
     expect(enHrefs).toContain("/en/experience/capgemini-apac-delivery-gpo");
     expect(enHrefs).toContain("/en/experience/capgemini-japan");
     expect(enHrefs).toContain("/en/experience/hcl-eli-lilly-co-innovation-lab");
+    expect(jaHrefs).toContain("/ja/experience/minervia-partners");
     expect(jaHrefs).toContain("/ja/experience/capgemini-apac-delivery-gpo");
     expect(en.length).toBe(ja.length);
-    expect(en.length).toBeGreaterThanOrEqual(5);
+    expect(en.length).toBe(7);
   });
 
   test("education index lists live programme pages", async () => {
@@ -40,9 +42,9 @@ describe("collection index listings", () => {
     const bySlug = Object.fromEntries(items.map((item) => [item.slug, item]));
 
     expect(Object.keys(bySlug).sort()).toEqual(["aagnaa", "innuir", "nuvear"]);
-    expect(bySlug.nuvear.meta).toContain("Founder");
+    expect(bySlug.nuvear.meta).toContain("Founder & Director");
     expect(bySlug.nuvear.meta).toContain("Oct 2025");
-    expect(bySlug.innuir.meta).toContain("CEO and Founder");
+    expect(bySlug.innuir.meta).toContain("Founder & CEO");
     expect(bySlug.innuir.meta).toContain("Aug 2026");
     expect(bySlug.aagnaa.meta).toMatch(/Earlier/);
     expect(bySlug.innuir.href).toBe("/en/ventures/innuir");

@@ -77,6 +77,12 @@ describe("marketing XML sitemap", () => {
       "https://www.rajagobalan.com/en/apps/ai-transformation-command-center/docs/deployment",
     );
     expect(urls).toContain(
+      "https://www.rajagobalan.com/en/experience/minervia-partners",
+    );
+    expect(urls).toContain(
+      "https://www.rajagobalan.com/ja/experience/minervia-partners",
+    );
+    expect(urls).toContain(
       "https://www.rajagobalan.com/en/experience/capgemini-apac-delivery-gpo",
     );
     expect(urls).toContain("https://www.rajagobalan.com/en/ventures/nuvear");

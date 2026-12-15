@@ -28,21 +28,77 @@ export default function CampusHome({
     ventures = section("ventures"),
     credentials = section("credentials"),
     insights = section("insights");
-  if (!ja) {
-    experience.items = experience.items.map((item) => {
-      if (item.href.includes("capgemini")) return { ...item,
-        summary: "At Capgemini Engineering, I led a €160M delivery portfolio across APAC and Japan, with responsibility for teams delivering more than 320 projects. Alongside colleagues, I helped lead the integration of Altran Engineering and the introduction of AI in predictive maintenance." };
-      if (item.href.includes("eli-lilly")) return { ...item,
-        summary: "I led the HCL and Eli Lilly Co-Innovation Lab, where our teams explored 42 initiatives and brought nine into production within 18 months." };
-      if (item.href.includes("mahindra-satyam")) return { ...item,
-        summary: "I worked with Pfizer Japan and Mahindra Satyam to build and grow the team supporting Pfizer’s business applications." };
-      if (item.href.includes("dassault")) return { ...item,
-        summary: "At Dassault Systèmes DELMIA, I worked on digital manufacturing projects with Toyota and other industrial clients in Japan." };
-      if (item.href.includes("ys-inc")) return { ...item,
-        summary: "My work at Y.S Inc involved designing and programming factory automation systems for electro-ceramics manufacturing in Japan." };
-      return item;
-    });
-  }
+  experience.items = experience.items.map((item) => {
+    const slug = item.href.split("/").pop();
+    if (slug === "minervia-partners") {
+      return {
+        ...item,
+        summary: ja
+          ? "日本のSAPパートナー企業に対し、AI時代のデリバリーモデルへの変革を支援。コンサルタント向けの実践的なAI人材育成を行い、SAP BTPとClaudeで見積もり、移行分析、プリセールス向けのAIエージェントを構築。"
+          : "I help SAP partners in Japan rebuild their delivery model for the AI era: hands-on AI enablement for consulting teams, and working AI agents on SAP BTP and Claude for estimation, migration analysis and pre-sales.",
+      };
+    }
+    if (slug === "capgemini-apac-delivery-gpo") {
+      return {
+        ...item,
+        summary: ja
+          ? "320件超、1億6,000万ユーロのポートフォリオを統括（利益率35.4%、顧客満足度4.5/5）。6地域、2,000名超のデリバリー組織を率い、Altranの統合とAI活用の本番展開を主導。"
+          : "I led APAC engineering delivery: a €160M portfolio of 320+ projects at a 35.4% margin and 4.5/5 client satisfaction, across a 2,000+ person organization in six regions. I led the Altran integration and an AI efficiency pod that took use cases from pilot to production.",
+      };
+    }
+    if (slug === "capgemini-japan") {
+      return {
+        ...item,
+        summary: ja
+          ? "日本のデジタルエンジニアリング事業をゼロから3年で2,000万ユーロ超に成長させ、チームを3名から70名に拡大。"
+          : "I built Capgemini Engineering's Japan business from zero to €20M+ in three years, growing the team from 3 to 70 engineers and advising the Toyota ecosystem, MHI, Hitachi and healthcare OEMs.",
+      };
+    }
+    if (slug === "hcl-eli-lilly-co-innovation-lab") {
+      return ja
+        ? item
+        : {
+            ...item,
+            summary:
+              "I led the HCL and Eli Lilly Co-Innovation Lab, where we delivered 42 proof-of-value initiatives and moved 9 into production within 18 months, earning a Best Project Award from Lilly senior executives.",
+          };
+    }
+    if (slug === "mahindra-satyam-pfizer-japan") {
+      const meta = item.meta || "";
+      const separator = " | ";
+      const period = meta.includes(separator)
+        ? meta.split(separator).slice(1).join(separator)
+        : meta;
+      return {
+        ...item,
+        meta: ja
+          ? `Tech Mahindra（旧Mahindra Satyam）${period ? `${separator}${period}` : ""}`
+          : meta,
+        summary: ja
+          ? item.summary
+          : "I built and scaled the outsourced application management organization for Pfizer Japan, running 120+ enterprise applications to Japanese quality standards.",
+      };
+    }
+    if (slug === "dassault-systemes-delmia") {
+      return ja
+        ? item
+        : {
+            ...item,
+            summary:
+              "At Dassault Systèmes, I worked on digital manufacturing projects with Toyota and other industrial clients in Japan.",
+          };
+    }
+    if (slug === "ys-inc-factory-automation") {
+      return ja
+        ? item
+        : {
+            ...item,
+            summary:
+              "My work at Y.S Inc. involved designing and programming factory automation systems for electro-ceramics manufacturing in Japan.",
+          };
+    }
+    return item;
+  });
   return (
     <>
       <main id="main-content" className="campus-home">
@@ -124,9 +180,9 @@ export default function CampusHome({
         </section>
         <div className="campus-context">
           <span>{ja ? "戦略と実践の接点" : "Areas I work in"}</span>
-          <strong>{ja ? "エンタープライズAI" : "Enterprise AI"}</strong>
+          <strong>{ja ? "エンタープライズAI" : "Enterprise AI deployment"}</strong>
           <i />
-          <strong>{ja ? "APACリーダーシップ" : "Working across cultures"}</strong>
+          <strong>{ja ? "APACリーダーシップ" : "APAC delivery leadership"}</strong>
           <i />
           <strong>
             {ja ? "ヘルスインテリジェンス" : "Connected healthcare"}
@@ -167,7 +223,7 @@ export default function CampusHome({
             <p>
               {ja
                 ? "APACのエンタープライズデリバリーからヘルステックの創業まで。StanfordとMITでの学びを、事業の現場での実践につなげています。"
-                : "Over 27 years, I’ve led teams in different capacities across engineering, client delivery, regional portfolios, and venture building. That work has involved bringing people from different disciplines and cultures together, navigating change, and turning plans into shared progress. The contribution of colleagues and clients across Japan and APAC, alongside my studies at Stanford and MIT, continues to shape how I lead."}
+                : "Over 30 years, I’ve led teams in different capacities across engineering, client delivery, regional portfolios, and venture building. That work has involved bringing people from different disciplines and cultures together, navigating change, and turning plans into shared progress. The contribution of colleagues and clients across Japan and APAC, alongside my studies at Stanford and MIT, continues to shape how I lead."}
             </p>
             <a className="campus-text-link" href="#experience">
               {ja ? "これまでの歩み" : "Read about my work"}

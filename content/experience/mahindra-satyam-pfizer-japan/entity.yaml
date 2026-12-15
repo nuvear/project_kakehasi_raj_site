@@ -13,8 +13,8 @@ ui_capabilities:
   - company_hero
   - timeline
 company:
-  id: company.mahindra-satyam
-  official_name: Mahindra Satyam
-role: Portfolio Manager | Pfizer Japan AMS Head
+  id: company.tech-mahindra
+  official_name: Tech Mahindra (formerly Mahindra Satyam)
+role: Portfolio Manager & Head of Application Management Services, Pfizer Japan
 start_date: 2006-01
 end_date: 2011-01

@@ -102,9 +102,13 @@ function shortenVisualLabel(value: string) {
     .replace("Massachusetts Institute of Technology", "MIT")
     .replace("Capgemini Japan K.K.", "Capgemini Japan")
     .replace("Capgemini Engineering", "Capgemini")
+    .replace("Minervia Partners", "Minervia")
     .replace("Innuir Pte. Ltd.", "Innuir")
     .replace("HCL Technologies", "HCL")
+    .replace("HCLTech", "HCL")
+    .replace("Tech Mahindra (formerly Mahindra Satyam)", "Tech Mahindra")
     .replace("Mahindra Satyam", "Pfizer Japan")
+    .replace("Dassault Systèmes", "Dassault")
     .replace("Dassault Systemes DELMIA", "DELMIA")
     .trim();
 }
@@ -147,10 +151,10 @@ function getCredentialVisualLabel(issuer: string) {
   if (issuer.includes("Stanford")) {
     return "Stanford";
   }
-  if (issuer.includes("Massachusetts")) {
+  if (issuer.includes("Massachusetts") || issuer.includes("MIT")) {
     return "MIT";
   }
-  if (issuer.includes("AWS")) {
+  if (issuer.includes("AWS") || issuer.includes("Amazon Web Services")) {
     return "AWS";
   }
   if (issuer.includes("Blockchain")) {
@@ -186,84 +190,6 @@ function ventureToDeckItem(locale: string, item: LoadedEntity): CopilotDeckItem 
       endDate,
     }),
   };
-}
-
-const capgeminiExperienceIds = new Set([
-  "experience.capgemini-apac-delivery-gpo",
-  "experience.capgemini-japan",
-]);
-
-function getCombinedDateRange(items: LoadedEntity[], locale: string) {
-  const starts = items
-    .map((item) => item.entity.start_date)
-    .filter((value): value is string => Boolean(value))
-    .sort();
-  const ends = items
-    .map((item) => {
-      const ent = item.entity;
-      if (
-        ent.type === "experience" ||
-        ent.type === "education" ||
-        ent.type === "venture"
-      ) {
-        return ent.end_date;
-      }
-      return null;
-    })
-    .filter((value): value is string => Boolean(value))
-    .sort();
-
-  return formatDateRange(starts[0], ends[ends.length - 1], locale);
-}
-
-function buildExperienceDeckItems(locale: string, experience: LoadedEntity[]) {
-  const isJa = locale === "ja";
-  const capgeminiItems = experience.filter((item) =>
-    capgeminiExperienceIds.has(item.entity.id),
-  );
-
-  if (capgeminiItems.length < 2) {
-    return experience.map((item) => entityToDeckItem(locale, item));
-  }
-
-  const primary =
-    capgeminiItems.find(
-      (item) => item.entity.id === "experience.capgemini-apac-delivery-gpo",
-    ) || capgeminiItems[0];
-  const otherItems = experience.filter(
-    (item) => !capgeminiExperienceIds.has(item.entity.id),
-  );
-  const dateRange = getCombinedDateRange(capgeminiItems, locale);
-
-  const combinedCapgemini: CopilotDeckItem = {
-    href: getEntityHref(locale, primary.entity),
-    id: "experience.capgemini-enterprise-scale",
-    meta: ["Capgemini", dateRange].filter(Boolean).join(" | "),
-    proofPoints: isJa
-      ? [
-          "APACデリバリー、P&L、グローバルPMO",
-          "日本市場でのデジタルエンジニアリング",
-          "産業IoT、AI変革、Altran統合",
-        ]
-      : [
-          "APAC delivery, P&L, and global PMO",
-          "Digital engineering leadership in Japan",
-          "Industrial IoT, AI transformation, and Altran integration",
-        ],
-    summary: isJa
-      ? "Capgemini JapanとCapgemini Engineeringを通じ、日本市場のデジタルエンジニアリング、APACデリバリーガバナンス、P&L規律、統合実行を一つの実績として提示します。"
-      : "A combined Capgemini story across Japan digital engineering and APAC delivery: portfolio governance, P&L discipline, industrial IoT, AI transformation, and integration execution.",
-    title: isJa
-      ? "Capgemini: APACデリバリー & デジタルエンジニアリング"
-      : "Capgemini: APAC Delivery & Digital Engineering",
-    visualKind: "experience",
-    visualLabel: "Capgemini",
-  };
-
-  return [
-    combinedCapgemini,
-    ...otherItems.map((item) => entityToDeckItem(locale, item)),
-  ];
 }
 
 function sortNewestFirst(a: LoadedEntity, b: LoadedEntity) {
@@ -328,6 +254,14 @@ export default async function HomePage({ params }: PageProps) {
   );
 
   const { credentials } = getProfileCredentials(locale);
+  const homeCredentialTitles = new Set([
+    "Stanford Executive Program",
+    "AWS Partner: Generative AI Essentials",
+    "No Code AI and Machine Learning: Building Data Science Solutions",
+    "Designing and Building AI Products and Services",
+    "BTA Certified Blockchain Solution Architect",
+    "Data Science Associate",
+  ]);
   const localizedCredentials = credentials.map<CopilotDeckItem>(
     (credential) => ({
       eyebrow: credential.category,
@@ -368,7 +302,7 @@ export default async function HomePage({ params }: PageProps) {
         insightsSummary:
           "フレームワーク、ガイド、コマンドセンターで構成するCxO向け実行モデル。",
         facts: [
-          { value: "27+", label: "年の変革実績" },
+          { value: "30+", label: "年の変革実績" },
           { value: "APAC", label: "日本・シンガポール" },
           { value: "AI", label: "戦略から実装" },
         ],
@@ -396,7 +330,7 @@ export default async function HomePage({ params }: PageProps) {
         insightsSummary:
           "A framework, guide, and command center for board-to-delivery execution.",
         facts: [
-          { value: "27+", label: "Years of delivery" },
+          { value: "30+", label: "Years of delivery" },
           { value: "APAC", label: "Japan and Singapore" },
           { value: "AI", label: "Strategy to execution" },
         ],
@@ -555,7 +489,7 @@ export default async function HomePage({ params }: PageProps) {
     {
       eyebrow: isJa ? "APAC Delivery" : "APAC Delivery",
       id: "experience",
-      items: buildExperienceDeckItems(locale, experience),
+      items: experience.map((item) => entityToDeckItem(locale, item)),
       navLabel: isJa ? "職歴" : "Experience",
       summary: copy.experienceSummary,
       title: copy.experienceTitle,
@@ -571,7 +505,9 @@ export default async function HomePage({ params }: PageProps) {
     {
       eyebrow: isJa ? "Credential Stack" : "Credential Stack",
       id: "credentials",
-      items: localizedCredentials,
+      items: localizedCredentials.filter((item) =>
+        homeCredentialTitles.has(item.title),
+      ),
       navLabel: isJa ? "資格" : "Credentials",
       summary: copy.credentialsSummary,
       title: copy.credentialsTitle,
@@ -600,7 +536,7 @@ export default async function HomePage({ params }: PageProps) {
       <CampusHome
         locale={locale}
         slides={slides}
-        summary={isJa ? copy.profileSummary : "I’m an engineer, leader, and founder, with experience guiding teams across engineering, enterprise delivery, and new ventures. Based in Singapore, with many years of work in Japan, I’m currently building Innuir to help make healthcare more connected."}
+        summary={isJa ? copy.profileSummary : "I'm an engineer, delivery leader and founder who takes enterprise AI from pilot to production. Based in Singapore after more than two decades in Japan, I advise SAP partners in Japan on AI transformation with Minervia Partners, building working AI agents with their teams. I also founded Innuir, which is building a personal AI health assistant, and Nuvear, which is researching a digital twin of the individual."}
       />
     </div>
   );

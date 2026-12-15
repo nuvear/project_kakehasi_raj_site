@@ -19,37 +19,37 @@ describe("venture band status", () => {
     expect(
       ventureBandEyebrow({
         locale: "en",
-        role: "Founder",
+        role: "Founder & Director",
         endDate: null,
         period: formatDateRange("2025-10", null, "en"),
       }),
-    ).toBe("Current · Founder · Oct 2025 to Present");
+    ).toBe("Current · Founder & Director · Oct 2025 to Present");
 
     expect(
       ventureBandEyebrow({
         locale: "en",
-        role: "CEO and Founder",
+        role: "Founder & CEO",
         endDate: null,
         period: formatDateRange("2026-08", null, "en"),
       }),
-    ).toBe("Current · CEO and Founder · Aug 2026 to Present");
+    ).toBe("Current · Founder & CEO · Aug 2026 to Present");
 
     expect(
       ventureBandEyebrow({
         locale: "en",
-        role: "Co-Founder & Director",
-        endDate: "2020-02",
-        period: formatDateRange("2011-09", "2020-02", "en"),
+        role: "Founder & Chief Innovation Officer",
+        endDate: "2017-08",
+        period: formatDateRange("2013-09", "2017-08", "en"),
       }),
-    ).toBe("Earlier · Co-Founder & Director · Sep 2011 to Feb 2020");
+    ).toBe("Earlier · Founder & Chief Innovation Officer · Sep 2013 to Aug 2017");
 
     expect(
       ventureBandEyebrow({
         locale: "ja",
-        role: "Founder",
+        role: "Founder & Director",
         endDate: null,
         period: formatDateRange("2025-10", null, "ja"),
       }),
-    ).toBe("現在 · Founder · 2025年10月〜現在");
+    ).toBe("現在 · Founder & Director · 2025年10月〜現在");
   });
 });

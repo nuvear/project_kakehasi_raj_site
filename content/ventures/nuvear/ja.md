@@ -1,11 +1,11 @@
 ---
 locale: ja
 title: Nuvear
-summary: 現在の事業。2025年10月より創業者。
-translation_status: published
-last_editorial_review: 2026-09-17
+summary: 個人のデジタルツインを研究。「この変化は自分の健康にどう影響するか」を不確実性とともに示し、本人とケアチームの意思決定を支援します。
+translation_status: review_required
+last_editorial_review: 2026-12-09
 ---
 
-## 創業者
+## 創業者兼取締役
 
-Nuvearは現在の事業です。2025年10月から創業者を務めています。
+Nuvear（創業者兼取締役、2025年10月〜現在）: 個人のデジタルツインを研究。「この変化は自分の健康にどう影響するか」を不確実性とともに示し、本人とケアチームの意思決定を支援します。

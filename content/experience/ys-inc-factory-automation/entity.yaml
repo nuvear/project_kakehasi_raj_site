@@ -14,7 +14,7 @@ ui_capabilities:
   - timeline
 company:
   id: company.ys-inc
-  official_name: Y.S Inc
+  official_name: Y.S Inc.
 role: Technical Engineer
 start_date: 1995-01
 end_date: 1996-10
