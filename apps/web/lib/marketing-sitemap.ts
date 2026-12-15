@@ -14,8 +14,11 @@ const EXTRA_LOCALE_PATHS = [
   "/apps",
 ] as const;
 
-/** Public sub-sites without a locale prefix. /diary stays out (sign-in, disallowed in robots). */
-const NON_LOCALE_PATHS = ["/using-ai-well", "/100days"] as const;
+/**
+ * Public sub-sites without a locale prefix. /diary and /100days stay out:
+ * both sit behind a sign-in.
+ */
+const NON_LOCALE_PATHS = ["/using-ai-well"] as const;
 
 function absoluteUrl(path: string): string {
   return `${SITE_ORIGIN}${path}`;
