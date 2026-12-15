@@ -104,5 +104,5 @@ if($('#path')||chapter)fetch(base+'routes.json').then(r=>r.json()).then(paths=>{
 }).catch(()=>{})
 if($('#filters'))$('#filters').oninput=()=>{let [p,t,s]=all('#filters select,#filters input').map(i=>i.value.toLowerCase()),n=0
  all('[data-provider]').forEach(r=>{r.hidden=![r.dataset.provider,r.cells[0].textContent,r.cells[1].textContent].every((x,i)=>x.toLowerCase().includes([p,t,s][i]));if(!r.hidden)n++});$('#filters output').textContent=n+' records'}
-if($('#lab')||$('.checks')){let s=document.createElement('script');s.src=base+'labs.js';s.onerror=()=>notify('Activity unavailable. The worked example is in the lesson.');document.head.append(s)}
+if($('#lab')||$('.checks')||$('#selfintro')){let s=document.createElement('script');s.src=base+'labs.js';s.onerror=()=>notify('Activity unavailable. The worked example is in the lesson.');document.head.append(s)}
 if($('#lab'))window.addEventListener('load',()=>{if(['#activity','#interactive'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView()})

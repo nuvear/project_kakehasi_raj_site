@@ -49,6 +49,25 @@ if(id==='c2'){
   catch(e){ls.textContent=(e&&e.message)||'Live mode is not available right now. The examples above still work.'}}
  sel.onchange=()=>{tally={};drawP()};tr.oninput=drawP;pf.onsubmit=tf.onsubmit=e=>e.preventDefault();drawP()
 }
+if(id==='c3'){
+ const box=$('#selfintro');if(box){
+ const K=['It is a large file of numbers (parameters)','Its knowledge stops at a training cutoff date','It recalls common things well and rare things vaguely, and can’t tell which is which','Its helpful manner was taught afterwards, with example conversations and people’s ratings','On its own it can’t look things up, run a calculation or see your files'],
+  L={intro:'Without the chapter',shown:'After seeing a summary of this chapter'}
+ box.innerHTML='<h3>Try it live: ask a real model</h3><p>Each button sends one fixed question to OpenAI’s gpt-4o-mini, with no tools and no instructions. Nothing you type is sent. Ask more than once: the answer changes each time.</p><button type="button" data-q="intro">Ask the model to introduce itself</button> <button type="button" data-q="shown">Now show it the chapter first</button><p class="sstatus" role="status"></p><div class="sanswers" aria-live="polite"></div>'
+ const st=box.querySelector('.sstatus'),out=box.querySelector('.sanswers'),btns=box.querySelectorAll('button[data-q]')
+ btns.forEach(b=>b.onclick=async()=>{
+  btns.forEach(x=>x.disabled=true);st.textContent='Asking gpt-4o-mini…'
+  try{
+   const r=await fetch('/api/book/ask-model',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({question:b.dataset.q})}),j=await r.json()
+   if(!r.ok)throw new Error(j.error||'Live mode is not available.')
+   const d=document.createElement('div');d.className='answer'
+   d.innerHTML='<p><strong>'+esc(L[b.dataset.q])+'</strong> · '+esc(j.model)+'</p><p style="white-space:pre-wrap">'+esc(j.answer)+'</p><details><summary>Question sent</summary><pre>'+esc(j.question)+'</pre></details><p>Which of the book’s five points did it get right?</p>'+K.map(k=>'<label><input type="checkbox">'+esc(k)+'</label>').join('')+'<p class="score">0 of 5</p>'
+   d.oninput=()=>{d.querySelector('.score').textContent=d.querySelectorAll('input:checked').length+' of 5'}
+   out.prepend(d);st.textContent=''
+  }catch(e){st.textContent=e.message||'The model did not answer. Try again later.'}
+  btns.forEach(x=>x.disabled=false)
+ })}
+}
 if(id==='c5')form('<p>Describe your task. Only Ask is required. Edit the assembled prompt below before copying it.</p>'+['Context','Role','Ask','Format','Tone'].map((x,i)=>'<label>'+x+'<input placeholder="'+['A launch date has changed','Project coordinator','Tell the team what changed','A short email','Calm and direct'][i]+'"></label>').join(''),(f,r)=>{
  let a=[...f].slice(0,5);r.innerHTML=a[2].value.trim()?'<div class="copybox"><label>Editable prompt<textarea rows="7"></textarea></label><button class="copy">Copy prompt</button></div><p>Check names, dates and assumptions against your original notes.</p>':'Fill in Ask to give the assistant a task.'
  if(r.querySelector('textarea'))r.querySelector('textarea').value=a.filter(i=>i.value.trim()).map(i=>i.parentElement.textContent+': '+i.value.trim()).join('\n')
