@@ -12,7 +12,6 @@ const EXTRA_LOCALE_PATHS = [
   "/education",
   "/ventures",
   "/apps",
-  "/apps/ai-transformation-command-center/docs/deployment",
 ] as const;
 
 function absoluteUrl(path: string): string {

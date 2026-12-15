@@ -70,12 +70,9 @@ describe("marketing XML sitemap", () => {
     expect(urls).toContain(
       "https://www.rajagobalan.com/ja/frameworks/enterprise-ai-transformation",
     );
-    expect(urls).toContain(
-      "https://www.rajagobalan.com/en/apps/ai-transformation-command-center",
-    );
-    expect(urls).toContain(
-      "https://www.rajagobalan.com/en/apps/ai-transformation-command-center/docs/deployment",
-    );
+    expect(urls).toContain("https://www.rajagobalan.com/en/apps/atlas");
+    expect(urls).toContain("https://www.rajagobalan.com/ja/apps/atlas");
+    expect(urls.some((url) => url.includes("ai-transformation-command-center"))).toBe(false);
     expect(urls).toContain(
       "https://www.rajagobalan.com/en/experience/minervia-partners",
     );

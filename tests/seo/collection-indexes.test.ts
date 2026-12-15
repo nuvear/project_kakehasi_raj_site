@@ -52,11 +52,12 @@ describe("collection index listings", () => {
     expect(bySlug.aagnaa.href).toBe("/en/ventures/aagnaa");
   });
 
-  test("apps index lists the live command center and omits to-do-list", async () => {
+  test("apps index lists Atlas and omits the retired command center and to-do-list", async () => {
     const items = await listCollectionItems("apps", "en");
     const hrefs = items.map((item) => item.href);
 
-    expect(hrefs).toContain("/en/apps/ai-transformation-command-center");
+    expect(hrefs).toContain("/en/apps/atlas");
+    expect(hrefs.some((href) => href.includes("ai-transformation-command-center"))).toBe(false);
     expect(hrefs.some((href) => href.includes("to-do-list"))).toBe(false);
     expect(items).toHaveLength(1);
   });

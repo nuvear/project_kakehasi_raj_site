@@ -462,16 +462,16 @@ export default async function HomePage({ params }: PageProps) {
       visualLabel: "Guide",
     },
     {
-      eyebrow: isJa ? "ツール" : "Command Center",
-      href: `/${locale}/apps/ai-transformation-command-center`,
-      id: "insight.command-center",
+      eyebrow: isJa ? "アプリ" : "Atlas",
+      href: `/${locale}/apps/atlas`,
+      id: "insight.atlas",
       proofPoints: isJa
         ? ["ポートフォリオ", "リスク", "ガバナンス"]
         : ["Portfolio", "Risk", "Governance"],
       summary: isJa
-        ? "組織全体のAIイニシアチブ、リスク、ガバナンスを可視化する実行ダッシュボード。"
-        : "Operational dashboard for simulating, tracking, and monitoring initiatives, risk, and governance.",
-      title: isJa ? "Command Center" : "Command Center",
+        ? "ポートフォリオ、効果、ガバナンスを一つにまとめ、企業のAI変革を運営するアプリ。"
+        : "The app for running an enterprise AI transformation: portfolio, benefits and governance in one place.",
+      title: "Atlas",
       visualKind: "app",
       visualLabel: "Ops",
     },

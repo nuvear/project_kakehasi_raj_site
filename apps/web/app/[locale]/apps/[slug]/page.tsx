@@ -1,9 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDatabase } from "@kakehashi/db";
 import { AppMetadata } from "@kakehashi/content-schema";
-import Link from "next/link";
 import type { Metadata } from "next";
-import CommandCenterDashboard from "@/components/CommandCenterDashboard";
 import TodoListDashboard from "@/components/TodoListDashboard";
 import DetailPageShell from "@/components/DetailPageShell";
 import MarkdownArticle from "@/components/MarkdownArticle";
@@ -54,7 +52,7 @@ export default async function AppDetailPage({ params }: PageProps) {
   const isJa = locale === "ja";
   const oppositeLocale = isJa ? "en" : "ja";
   const launchUrl = slug === "to-do-list" ? "#workspace-tool" : app.app_url || `/apps/${slug}`;
-  const isCommandCenter = slug === "ai-transformation-command-center";
+  const isAtlas = slug === "atlas";
   const isTodoList = slug === "to-do-list";
 
   const jsonLd = {
@@ -66,7 +64,7 @@ export default async function AppDetailPage({ params }: PageProps) {
     "operatingSystem": "Web",
     "applicationCategory": "BusinessApplication",
     "url": `https://www.rajagobalan.com/${locale}/apps/${slug}`,
-    "applicationSubCategory": isCommandCenter ? "Enterprise AI Transformation" : undefined
+    "applicationSubCategory": isAtlas ? "Enterprise AI Transformation" : undefined
   };
 
   return (
@@ -91,22 +89,16 @@ export default async function AppDetailPage({ params }: PageProps) {
         wide
       >
         <div className="detail-actions">
-          <a className="detail-action-primary" href={launchUrl}>
+          <a
+            className="detail-action-primary"
+            href={launchUrl}
+            {...(launchUrl.startsWith("http") ? { target: "_blank", rel: "noopener" } : {})}
+          >
             {isJa ? "アプリを起動" : "Launch App"}
           </a>
-
-          {isCommandCenter && (
-            <Link className="detail-action-secondary" href={`/${locale}/apps/${slug}/docs/deployment`}>
-              {isJa ? "デプロイ資料" : "Deployment Guide"}
-            </Link>
-          )}
         </div>
 
         <MarkdownArticle content={translation.content_markdown} />
-
-        {isCommandCenter && (
-          <CommandCenterDashboard locale={locale} />
-        )}
 
         {isTodoList && (
           <section id="workspace-tool"><TodoListDashboard locale={locale} /></section>
