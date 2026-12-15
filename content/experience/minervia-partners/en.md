@@ -17,4 +17,4 @@ Helping SAP partners in Japan rebuild their workforce and delivery model for the
 - Advise partner leadership on AI transformation strategy, linking AI adoption to growth, operational excellence and customer success.
 - Design and run hands-on AI enablement programs that take consultants from first use to AI-assisted delivery on real client work.
 - Build working AI agents and analysis tools on SAP BTP and Claude for estimation, migration analysis and pre-sales.
-- Current clients: IDEAGE and B-EN-G.
+- Current clients: two SAP partners in Japan.
