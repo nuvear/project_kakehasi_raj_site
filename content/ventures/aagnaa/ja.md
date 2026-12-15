@@ -1,15 +1,12 @@
 ---
 locale: ja
 title: アーグナー (AAGNAA)
-summary: インドおよびシンガポールにおけるエンタープライズ・デジタルエンジニアリングおよびクラウド統合ベンチャー。
-translation_status: approved
-last_editorial_review: 2026-06-24
+summary: IoT、AR、小売分析を掛け合わせたベンチャー。70万ドルのエンジェル資金を調達し、特許を取得。
+translation_status: review_required
+last_editorial_review: 2026-12-09
 ---
 
-## 共同創業者 & 取締役
+## Founder & Chief Innovation Officer
 
-AAGNAAを共同設立し、企業クライアント向けのカスタムソフトウェアシステム開発、モバイルアプリエンジニアリング、およびシステムアーキテクチャの構築を拡大しました。
-
-### 重点分野
-- インドおよびシンガポール全域でのデジタルプラットフォームの拡大。
-- 初期のモバイルバンキングおよびSaaS統合の開発。
+アーグナー (AAGNAA)
+IoT、AR、小売分析を掛け合わせたベンチャー。70万ドルのエンジェル資金を調達し、特許を取得。

@@ -6,16 +6,16 @@ import admin from "firebase-admin";
 import { getEmbedding } from "@/lib/ai";
 
 const CONTENT_DIR = (() => {
-  const localPath = "/Users/rajkumarrajagobalan/raj-site/content";
-  if (fs.existsSync(localPath)) return localPath;
-
   const cwd = process.cwd();
   const pathsToTry = [
-    path.join(cwd, "../../content"),
+    process.env.KAKEHASHI_CONTENT_DIR,
     path.join(cwd, "content"),
-    path.join(cwd, "apps/web/content"),
-    "/workspace/content"
-  ];
+    path.join(cwd, "../../content"),
+    path.join(cwd, "../content"),
+    path.join(cwd, "apps/web/.next/standalone/content"),
+    path.join(cwd, ".next/standalone/content"),
+  ].filter(Boolean) as string[];
+
   for (const p of pathsToTry) {
     if (fs.existsSync(p)) return p;
   }
@@ -93,6 +93,7 @@ export async function GET() {
     const firestore = admin.firestore();
 
     const entityFolders = getEntityFolders(CONTENT_DIR);
+    const skipEntityIds = new Set(["app.to-do-list"]);
     const results = [];
 
     for (const folder of entityFolders) {
@@ -104,6 +105,10 @@ export async function GET() {
 
       if (!entityId) {
         console.warn(`Entity folder at ${folder} is missing ID field in entity.yaml`);
+        continue;
+      }
+
+      if (skipEntityIds.has(entityId)) {
         continue;
       }
 
@@ -142,7 +147,7 @@ export async function GET() {
           const title = (frontmatter?.title as string | undefined) || "";
           const summary = (frontmatter?.summary as string | undefined) || "";
           const textToEmbed = `Title: ${title}\nSummary: ${summary}\nContent: ${content_markdown}`;
-          const embedding = await getEmbedding(textToEmbed);
+          const embedding = await getEmbedding(textToEmbed, "RETRIEVAL_DOCUMENT");
 
           const vectorDocId = `${entityId}_${locale}`;
           

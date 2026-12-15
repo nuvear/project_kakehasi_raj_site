@@ -1,15 +1,12 @@
 ---
 locale: en
-title: AAGNAA
-summary: Enterprise digital engineering and cloud integration ventures in India and Singapore.
+title: Aagnaa
+summary: An IoT, augmented reality and retail analytics venture, taken from concept through $700K in angel funding to product-market execution. We built immersive shopping experiences for traditional apparel markets in Singapore and India, secured patents for novel digitization techniques, and built a real-time analytics platform to personalize customer journeys.
 translation_status: published
-last_editorial_review: 2026-06-24
+last_editorial_review: 2026-12-09
 ---
 
-## Co-Founder & Director
+## Founder & Chief Innovation Officer
 
-Co-founded AAGNAA, scaling custom software systems development, mobile apps engineering, and system architectures for client enterprises.
-
-### Focus Areas
-- Scaled digital platforms across India and Singapore.
-- Developed early mobile banking and SaaS integrations.
+Aagnaa
+An IoT, augmented reality and retail analytics venture, taken from concept through $700K in angel funding to product-market execution. We built immersive shopping experiences for traditional apparel markets in Singapore and India, secured patents for novel digitization techniques, and built a real-time analytics platform to personalize customer journeys.
