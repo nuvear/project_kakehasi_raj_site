@@ -186,10 +186,13 @@ describe("Project Kakehashi active migration wave", () => {
 
   test("keeps direct runtime paths out of locale middleware and insight pages", () => {
     const middleware = read("apps/web/middleware.ts");
+    const i18n = read("apps/web/lib/i18n.ts");
     const insightRoute = read("apps/web/app/[locale]/insights/[slug]/page.tsx");
 
-    expect(middleware).toContain('"/apps/ai-transformation-command-center"');
-    expect(middleware).toContain("directRuntimePrefixes.some");
+    // The prefix list moved from middleware.ts into lib/i18n.ts.
+    expect(middleware).toContain("shouldSkipLocalePrefix(pathname)");
+    expect(i18n).toContain('"/apps/ai-transformation-command-center"');
+    expect(i18n).toContain("DIRECT_RUNTIME_PREFIXES.some");
     expect(insightRoute).toContain('listEntities("insight")');
     expect(insightRoute).not.toContain("CommandCenterDashboard");
     expect(insightRoute).not.toContain("listEntities();");
