@@ -59,3 +59,14 @@ describe("client confidentiality", () => {
     }
   });
 });
+
+describe("English credentials page", () => {
+  test("lists the MIT agentic AI program and omits EGN and SEP Flex", () => {
+    for (const route of ["/en", "/en/credentials"]) {
+      const html = content.pages[route].html;
+      expect(html, route).toContain("Implementing Agentic AI: Building Your Organizational Playbook Program");
+      expect(html, route).not.toContain("EGN");
+      expect(html, route).not.toContain("Executive Program – Flex");
+    }
+  });
+});

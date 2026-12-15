@@ -91,11 +91,11 @@ describe("LinkedIn-match experience facts", () => {
 });
 
 describe("LinkedIn-match credentials", () => {
-  test("credentials page lists eight rows and omits EGN Singapore", () => {
+  test("credentials page lists eight rows, leads with MIT agentic AI, omits EGN and SEP Flex", () => {
     const { credentials } = getProfileCredentials("en");
     expect(credentials).toHaveLength(8);
     expect(credentials.map((item) => item.title)).toEqual([
-      "Stanford Executive Program",
+      "Implementing Agentic AI: Building Your Organizational Playbook Program",
       "AWS Partner: Generative AI Essentials",
       "Chief Operating Officer Program",
       "No Code AI and Machine Learning: Building Data Science Solutions",
