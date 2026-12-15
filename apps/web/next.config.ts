@@ -9,9 +9,17 @@ const nextConfig: NextConfig = {
     "/*": ["../../content/**/*"],
     "/[locale]/**/*": ["../../content/**/*"],
     "/api/**/*": ["../../content/**/*"],
+    "/rr-en/**/*": ["./rr-content/**/*", "../../content/insights/**/*"],
   },
   async redirects() {
     return [
+      // English: the framework now lives on the single Atlas page (phase 2 theme).
+      {
+        source: "/en/frameworks/enterprise-ai-transformation",
+        destination: "/en/apps/atlas",
+        permanent: true,
+      },
+      { source: "/en/apps", destination: "/en/apps/atlas", permanent: false },
       // The AI Transformation Command Center was retired on 15 Dec 2026; Atlas replaces it.
       {
         source: "/:locale(en|ja)/apps/ai-transformation-command-center/:path*",

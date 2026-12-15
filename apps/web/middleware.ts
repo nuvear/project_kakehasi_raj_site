@@ -5,6 +5,10 @@ import {
   hasPublicLocalePrefix,
   shouldSkipLocalePrefix,
 } from "@/lib/i18n";
+import { RR_MARKDOWN_ROUTES, RR_PAGE_ROUTES } from "@/lib/rr-routes";
+
+const RR_ROUTES = new Set<string>([...RR_PAGE_ROUTES, ...RR_MARKDOWN_ROUTES]);
+const RR_PREFIX = "/rr-en";
 
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -120,6 +124,19 @@ export function middleware(request: NextRequest) {
     const book = request.nextUrl.clone();
     book.pathname = route + "/index.html";
     return NextResponse.rewrite(book);
+  }
+
+  // English pages in the new theme are served from the (rr) route group.
+  if (pathname === RR_PREFIX || pathname.startsWith(`${RR_PREFIX}/`)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/en${pathname.slice(RR_PREFIX.length)}`;
+    return NextResponse.redirect(url);
+  }
+  const route = pathname.length > 1 ? pathname.replace(/\/$/, "") : pathname;
+  if (RR_ROUTES.has(route)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `${RR_PREFIX}${route.slice("/en".length)}`;
+    return NextResponse.rewrite(url);
   }
 
   if (shouldSkipLocalePrefix(pathname) || hasPublicLocalePrefix(pathname)) {
