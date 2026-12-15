@@ -68,10 +68,54 @@ if(id==='c3'){
   btns.forEach(x=>x.disabled=false)
  })}
 }
-if(id==='c5')form('<p>Describe your task. Only Ask is required. Edit the assembled prompt below before copying it.</p>'+['Context','Role','Ask','Format','Tone'].map((x,i)=>'<label>'+x+'<input placeholder="'+['A launch date has changed','Project coordinator','Tell the team what changed','A short email','Calm and direct'][i]+'"></label>').join(''),(f,r)=>{
- let a=[...f].slice(0,5);r.innerHTML=a[2].value.trim()?'<div class="copybox"><label>Editable prompt<textarea rows="7"></textarea></label><button class="copy">Copy prompt</button></div><p>Check names, dates and assumptions against your original notes.</p>':'Fill in Ask to give the assistant a task.'
- if(r.querySelector('textarea'))r.querySelector('textarea').value=a.filter(i=>i.value.trim()).map(i=>i.parentElement.textContent+': '+i.value.trim()).join('\n')
-})
+if(id==='c5'){
+ const F=[
+  ['role','Role','Who should the assistant act as?','an experienced project coordinator',0],
+  ['context','Context','Who you are, the situation and the facts it can’t guess','I lead a small team at an engineering firm. Yesterday we agreed to move our product launch from 15 January to 29 January because a supplier is late.',1],
+  ['ask','Ask (required)','What exactly should it do, and for whom?','Write an email to the wider team explaining the change and what it means for them.',1],
+  ['format','Format','Length, structure, layout','Keep it under 150 words, with a three-bullet “What this means for you” section.',0],
+  ['tone','Tone','How it should sound','Calm and positive, no blame.',0],
+  ['good','What good looks like (optional)','Finish the sentence “A good answer must…”','include every action with an owner and fit on one screen',0],
+  ['example','An example (optional)','Paste a past message you liked; the model will copy its style','',1]
+ ]
+ lab.innerHTML='<form id="craft"><p>Fill in the parts that matter. Only Ask is required. The prompt below is written as plain sentences, ready to paste, and you can edit it before copying.</p><button type="button" class="demo">Try the book’s example</button>'+
+  F.map(([k,l,h,p,big])=>'<label>'+l+'<small style="display:block">'+esc(h)+'</small>'+(big?'<textarea name="'+k+'" rows="'+(k==='example'?4:2)+'" placeholder="'+esc(p)+'"></textarea>':'<input name="'+k+'" placeholder="'+esc(p)+'">')+'</label>').join('')+
+  '<button type="reset">Reset</button></form><div id="result" aria-live="polite"><p class="need">Fill in Ask to give the assistant a task.</p><div class="copybox" hidden><label>Your prompt<textarea class="out" rows="9"></textarea></label><button type="button" class="copy">Copy prompt</button> <button type="button" class="rebuild" hidden>Rebuild from the fields</button><p class="editnote"></p></div><div class="try" hidden><h3>Try it live</h3><p><small>Sends your Ask on its own, and then your full prompt, to OpenAI’s gpt-4o-mini, so you can compare the two answers. Only these two texts are sent, and only when you press the button. Don’t include anything private (rule 1 above).</small></p><button type="button" class="tryb">Try both</button><p class="tstatus" role="status"></p><div class="both"></div></div><p>Check names, dates and assumptions against your original notes.</p></div>'
+ const f=$('#craft'),out=$('#result .out'),box=$('#result .copybox'),need=$('#result .need'),rb=$('#result .rebuild'),note=$('#result .editnote'),tryd=$('#result .try')
+ let edited=false
+ const v=k=>f.elements[k].value.trim(),sent=t=>{t=t.trim();if(!t)return'';t=t[0].toUpperCase()+t.slice(1);return /[.!?…”"’)]$/.test(t)?t:t+'.'}
+ const build=()=>{
+  const r=v('role'),g=v('good'),ex=v('example'),parts=[]
+  if(r)parts.push(/^(you are|act as)\b/i.test(r)?sent(r):'You are '+r.replace(/[.]$/,'')+'.')
+  ;['context','ask','format','tone'].forEach(k=>{if(v(k))parts.push(sent(v(k)))})
+  if(g)parts.push(/^a good answer/i.test(g)?sent(g):'A good answer must '+g.replace(/^must\s+/i,'').replace(/[.]$/,'')+'.')
+  let t=parts.join(' ');if(ex)t+='\n\nHere is an example in the style I want:\n\n'+ex
+  return t
+ }
+ const update=()=>{
+  const has=!!v('ask');need.hidden=has;box.hidden=!has;tryd.hidden=!has
+  if(!has)return
+  if(edited){rb.hidden=false;note.textContent='You have edited the prompt, so changes to the fields above are not applied. Rebuild to apply them (this replaces your edits).';return}
+  out.value=build()
+ }
+ f.oninput=update;f.onsubmit=e=>e.preventDefault()
+ f.onreset=()=>requestAnimationFrame(()=>{edited=false;rb.hidden=true;note.textContent='';$('#result .both').innerHTML='';update()})
+ out.oninput=()=>{edited=true}
+ rb.onclick=()=>{edited=false;rb.hidden=true;note.textContent='';update()}
+ $('#craft .demo').onclick=()=>{F.forEach(([k,,,p])=>{f.elements[k].value=k==='good'||k==='example'?'':p});edited=false;rb.hidden=true;note.textContent='';update()}
+ $('#result .tryb').onclick=async()=>{
+  const b=$('#result .tryb'),st=$('#result .tstatus'),both=$('#result .both')
+  b.disabled=true;st.textContent='Asking gpt-4o-mini twice…'
+  try{
+   const r=await fetch('/api/book/compare',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({weak:v('ask'),built:out.value})}),j=await r.json()
+   if(!r.ok)throw new Error(j.error||'Live mode is not available.')
+   both.innerHTML=[['Ask on its own',j.weak],['Your full prompt',j.built]].map(([h,a])=>'<div class="answer"><p><strong>'+h+'</strong> · '+esc(j.model)+'</p><p style="white-space:pre-wrap">'+esc(a)+'</p></div>').join('')+'<p>Which answer needs less editing? Which details did the first one have to guess?</p>'
+   st.textContent=''
+  }catch(e){st.textContent=e.message||'The model did not answer. Try again later.'}
+  b.disabled=false
+ }
+ update()
+}
 if(id==='c11')form('<p>Start at US$852 billion in 2026. Change each annual rule to see four projected steps. These are conditional examples, not forecasts. The missing 2015 value is excluded.</p><label>Add each year (US$ billions)<input type="number" min="0" max="10000" value="552"></label><label>Multiply each year by<input type="number" min="0.01" max="10" step="0.01" value="2.84"></label><label>Chart scale <select><option>Linear</option><option>Logarithmic</option></select></label>',(f,r)=>{
  const a=+f[0].value,b=+f[1].value
  if(!f[0].value||!f[1].value||a<0||a>10000||b<.01||b>10){r.textContent='Enter an addition from 0 to 10,000 and a factor from 0.01 to 10.';return}
