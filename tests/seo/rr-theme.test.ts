@@ -47,3 +47,15 @@ describe("English pages in the new theme", () => {
     }
   });
 });
+
+describe("client confidentiality", () => {
+  test("the Minervia role names its clients only generically", () => {
+    for (const locale of ["en", "ja"]) {
+      const text = fs.readFileSync(
+        path.join(root, `content/experience/minervia-partners/${locale}.md`),
+        "utf-8",
+      );
+      expect(text).toMatch(locale === "en" ? /two SAP partners in Japan/ : /日本のSAPパートナー2社/);
+    }
+  });
+});
