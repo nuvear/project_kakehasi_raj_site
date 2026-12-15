@@ -12,6 +12,8 @@ const EXTRA_LOCALE_PATHS = [
   "/education",
   "/ventures",
   "/apps",
+  "/privacy",
+  "/terms",
 ] as const;
 
 /**

@@ -28,9 +28,9 @@ export default function SiteFooter({ locale, heading }: { locale: string; headin
           <Link href={`/${locale}/insights`}>
             {ja ? "知見とツール" : "Insights & tools"}
           </Link>
-          <a href="/using-ai-well">Using AI Well</a>
+          <Link href="/using-ai-well" prefetch={false}>Using AI Well</Link>
           <Link href="/diary">AI Leadership Diary</Link>
-          <a href="/100days">100 Days</a>
+          <Link href="/100days" prefetch={false}>100 Days</Link>
           <Link href={`/${locale}/credentials`}>
             {ja ? "資格" : "Credentials"}
           </Link>
@@ -39,6 +39,8 @@ export default function SiteFooter({ locale, heading }: { locale: string; headin
       <div className="campus-footer-bottom">
         <span>© {new Date().getFullYear()} Rajkumar Rajagobalan</span>
         <span>Singapore · Japan</span>
+        <Link href={`/${locale}/privacy`}>{ja ? "プライバシー" : "Privacy"}</Link>
+        <Link href={`/${locale}/terms`}>{ja ? "利用規約" : "Terms"}</Link>
         <a
           href="https://unsplash.com/photos/golden-gate-bridge-san-francisco-california-SNdAWKVN1q0"
           target="_blank"
