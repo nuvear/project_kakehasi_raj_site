@@ -10,11 +10,10 @@ export interface ProfileCredential {
 
 const credentials: ProfileCredential[] = [
   {
-    category: "Executive Leadership",
-    issuer: "Stanford Graduate School of Business",
-    relatedHref: "/education/stanford-executive-program",
-    summary: "Flagship residential executive program at Stanford GSB.",
-    title: "Stanford Executive Program",
+    category: "Agentic AI",
+    issuer: "MIT Sloan School of Management and MIT Schwarzman College of Computing",
+    summary: "Executive program on implementing agentic AI and building an organizational playbook.",
+    title: "Implementing Agentic AI: Building Your Organizational Playbook Program",
     year: "2026",
   },
   {
