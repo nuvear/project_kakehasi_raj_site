@@ -162,7 +162,21 @@ describe("Project Kakehashi active migration wave", () => {
     ).toBe(false);
 
     const sources = rewrites.map((rewrite) => rewrite.source);
-    expect(sources).toEqual(["/diary", "/diary/**", "**"]);
+    // Matches the live Hosting release (version 0480ff6ab28a8c68, 2026-12-15).
+    expect(sources).toEqual([
+      "/diary",
+      "/diary/**",
+      "/100days",
+      "/100days/**",
+      "/haze-agent-demo",
+      "/haze-agent-demo/**",
+      "/healthy",
+      "/healthy/**",
+      "/academy",
+      "/academy/**",
+      "**"
+    ]);
+    expect(sources[sources.length - 1]).toBe("**");
     expect(rewrites[sources.indexOf("**")]).toEqual(
       expect.objectContaining({
         run: expect.objectContaining({ serviceId: "kakehashi-app" })
