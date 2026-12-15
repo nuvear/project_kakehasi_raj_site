@@ -28,7 +28,9 @@ export default function SiteFooter({ locale, heading }: { locale: string; headin
           <Link href={`/${locale}/insights`}>
             {ja ? "知見とツール" : "Insights & tools"}
           </Link>
+          <a href="/using-ai-well">Using AI Well</a>
           <Link href="/diary">AI Leadership Diary</Link>
+          <a href="/100days">100 Days</a>
           <Link href={`/${locale}/credentials`}>
             {ja ? "資格" : "Credentials"}
           </Link>

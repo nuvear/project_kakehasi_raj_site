@@ -1,22 +1,5 @@
 export const educationPhotos = [
   {
-    id: "sainik",
-    name: "Sainik School, Amaravathinagar",
-    ja: "サイニック・スクール、アマラヴァティナガル",
-    short: "Sainik School",
-    location: "AMARAVATHINAGAR · INDIA",
-    src: "/images/education/sainik.jpg",
-    alt: "Cadets on parade at Sainik School Amaravathinagar",
-    altJa: "サイニック・スクール、アマラヴァティナガルでのパレード",
-    caption: "Cadets on parade at the Amaravathinagar campus.",
-    captionJa: "アマラヴァティナガル・キャンパスでのパレード。",
-    credit: "Sainik School Amaravathinagar",
-    source: "https://www.sainikschoolamaravathinagar.edu.in/",
-    license: "",
-    licenseUrl: "",
-    position: "center",
-  },
-  {
     id: "american",
     name: "The American College",
     ja: "アメリカン・カレッジ",
