@@ -19,8 +19,18 @@ hosting deploy.
 
 ## Before the next hosting deploy
 
-`firebase.json` in this repo is **not** the live hosting contract. The live
-rewrites (docs/COLLECTION_INDEXES_RELEASE.md) include `/100days` and
-`/100days/**`, which this file does not have. Export the live hosting
-configuration and reconcile it here before running `firebase deploy`.
+As of 2026-12-15, the `main` target in `firebase.json` matches the live
+Hosting release (site `rajagobalan-site`, version `0480ff6ab28a8c68`):
+the same rewrites (`/diary`, `/100days`, `/haze-agent-demo`, `/healthy`,
+`/academy`, each with `/**`, then the `**` catch-all to `kakehashi-app`),
+redirects and headers. One deliberate difference: the four retired
+Command Center redirects (`/apps/ai-transformation-command-center`,
+`/apps/ai-transformation-command-center/**`,
+`/ai-transformation-command-center.html`, `/deployment-guide.html`) go
+straight to Atlas (`https://atlas.rajagobalan.com/` or `/en/apps/atlas`)
+instead of the live `/en/apps/ai-transformation-command-center`, which
+Next.js already redirects to Atlas. The old `has: host` apex redirect was
+dropped: it was never live; the apex-to-www redirect belongs in the
+Firebase custom-domain setting for `rajagobalan.com`. If anyone deploys hosting from another
+checkout, export the live config again and reconcile it here first.
 A Cloud Run-only release (no hosting deploy) is not affected.

@@ -14,23 +14,13 @@
       ],
       "redirects": [
         {
-          "source": "/framework.html",
-          "destination": "/en/frameworks/enterprise-ai-transformation",
-          "type": 302
-        },
-        {
-          "source": "/enterprise-ai-reference-guide.html",
-          "destination": "/en/insights/enterprise-ai-reference-guide",
-          "type": 302
-        },
-        {
-          "source": "/ai-transformation-command-center.html",
-          "destination": "/en/apps/atlas",
+          "source": "/Haze-Agent-Demo",
+          "destination": "/haze-agent-demo",
           "type": 301
         },
         {
-          "source": "/deployment-guide.html",
-          "destination": "/en/apps/atlas",
+          "source": "/Haze-Agent-Demo/",
+          "destination": "/haze-agent-demo",
           "type": 301
         },
         {
@@ -44,15 +34,24 @@
           "type": 301
         },
         {
-          "source": "**",
-          "destination": "https://www.rajagobalan.com/:path*",
-          "type": 301,
-          "has": [
-            {
-              "type": "host",
-              "value": "rajagobalan.com"
-            }
-          ]
+          "source": "/framework.html",
+          "destination": "/en/apps/ai-transformation-command-center",
+          "type": 301
+        },
+        {
+          "source": "/enterprise-ai-reference-guide.html",
+          "destination": "/en/insights/enterprise-ai-reference-guide",
+          "type": 301
+        },
+        {
+          "source": "/ai-transformation-command-center.html",
+          "destination": "/en/apps/atlas",
+          "type": 301
+        },
+        {
+          "source": "/deployment-guide.html",
+          "destination": "/en/apps/atlas",
+          "type": 301
         }
       ],
       "rewrites": [
@@ -67,6 +66,62 @@
           "source": "/diary/**",
           "run": {
             "serviceId": "ai-leadership-diary",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/100days",
+          "run": {
+            "serviceId": "hundred-days-diary",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/100days/**",
+          "run": {
+            "serviceId": "hundred-days-diary",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/haze-agent-demo",
+          "run": {
+            "serviceId": "haze-agent-demo",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/haze-agent-demo/**",
+          "run": {
+            "serviceId": "haze-agent-demo",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/healthy",
+          "run": {
+            "serviceId": "healthy-app",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/healthy/**",
+          "run": {
+            "serviceId": "healthy-app",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/academy",
+          "run": {
+            "serviceId": "raj-academy",
+            "region": "us-central1"
+          }
+        },
+        {
+          "source": "/academy/**",
+          "run": {
+            "serviceId": "raj-academy",
             "region": "us-central1"
           }
         },
