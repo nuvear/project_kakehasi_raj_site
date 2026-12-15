@@ -126,7 +126,7 @@ describe("Project Kakehashi active migration wave", () => {
     expect(fs.existsSync(path.join(root, docsRoute))).toBe(true);
   });
 
-  test("configures Firebase so localized app entries stay in Kakehashi and runtime stays on Cloud Run", () => {
+  test("configures Firebase to send the retired Command Center to Atlas", () => {
     const firebase = JSON.parse(read("firebase.json"));
     const hosting = firebase.hosting.find((target: { target: string }) => target.target === "main");
     const redirects = hosting.redirects as Array<Record<string, string>>;
@@ -136,52 +136,38 @@ describe("Project Kakehashi active migration wave", () => {
       expect.arrayContaining([
         expect.objectContaining({
           source: "/ai-transformation-command-center.html",
-          destination: "/en/apps/ai-transformation-command-center",
-          type: 302
+          destination: "/en/apps/atlas",
+          type: 301
         }),
         expect.objectContaining({
           source: "/deployment-guide.html",
-          destination: "/en/apps/ai-transformation-command-center/docs/deployment",
-          type: 302
-        })
-      ])
-    );
-
-    expect(rewrites).toEqual(
-      expect.arrayContaining([
+          destination: "/en/apps/atlas",
+          type: 301
+        }),
         expect.objectContaining({
           source: "/apps/ai-transformation-command-center",
-          run: expect.objectContaining({ serviceId: "command-center-web" })
+          destination: "https://atlas.rajagobalan.com/",
+          type: 301
         }),
         expect.objectContaining({
           source: "/apps/ai-transformation-command-center/**",
-          run: expect.objectContaining({ serviceId: "command-center-web" })
+          destination: "https://atlas.rajagobalan.com/",
+          type: 301
         })
       ])
     );
 
-    const runtimeRewriteIndex = rewrites.findIndex(
-      (rewrite) => rewrite.source === "/apps/ai-transformation-command-center"
-    );
-    const nestedRuntimeRewriteIndex = rewrites.findIndex(
-      (rewrite) => rewrite.source === "/apps/ai-transformation-command-center/**"
-    );
-    const catchAllRewriteIndex = rewrites.findIndex((rewrite) => rewrite.source === "**");
+    expect(
+      rewrites.some((rewrite) => JSON.stringify(rewrite).includes("command-center"))
+    ).toBe(false);
 
-    expect(runtimeRewriteIndex).toBeGreaterThanOrEqual(0);
-    expect(nestedRuntimeRewriteIndex).toBeGreaterThanOrEqual(0);
-    expect(catchAllRewriteIndex).toBeGreaterThanOrEqual(0);
-    expect(runtimeRewriteIndex).toBeLessThan(catchAllRewriteIndex);
-    expect(nestedRuntimeRewriteIndex).toBeLessThan(catchAllRewriteIndex);
-    expect(rewrites[catchAllRewriteIndex]).toEqual(
+    const sources = rewrites.map((rewrite) => rewrite.source);
+    expect(sources).toEqual(["/diary", "/diary/**", "**"]);
+    expect(rewrites[sources.indexOf("**")]).toEqual(
       expect.objectContaining({
         run: expect.objectContaining({ serviceId: "kakehashi-app" })
       })
     );
-
-    expect(
-      rewrites.some((rewrite) => String(rewrite.source).startsWith("/*/apps/ai-transformation-command-center"))
-    ).toBe(false);
   });
 
   test("keeps direct runtime paths out of locale middleware and insight pages", () => {

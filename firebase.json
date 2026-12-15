@@ -25,13 +25,23 @@
         },
         {
           "source": "/ai-transformation-command-center.html",
-          "destination": "/en/apps/ai-transformation-command-center",
-          "type": 302
+          "destination": "/en/apps/atlas",
+          "type": 301
         },
         {
           "source": "/deployment-guide.html",
-          "destination": "/en/apps/ai-transformation-command-center/docs/deployment",
-          "type": 302
+          "destination": "/en/apps/atlas",
+          "type": 301
+        },
+        {
+          "source": "/apps/ai-transformation-command-center",
+          "destination": "https://atlas.rajagobalan.com/",
+          "type": 301
+        },
+        {
+          "source": "/apps/ai-transformation-command-center/**",
+          "destination": "https://atlas.rajagobalan.com/",
+          "type": 301
         },
         {
           "source": "**",
@@ -46,20 +56,6 @@
         }
       ],
       "rewrites": [
-        {
-          "source": "/apps/ai-transformation-command-center",
-          "run": {
-            "serviceId": "command-center-web",
-            "region": "us-central1"
-          }
-        },
-        {
-          "source": "/apps/ai-transformation-command-center/**",
-          "run": {
-            "serviceId": "command-center-web",
-            "region": "us-central1"
-          }
-        },
         {
           "source": "/diary",
           "run": {
