@@ -10,10 +10,9 @@ claims_policy:
   may_infer_relationships: true
   may_change_credential_wording: false
 ui_capabilities:
-  - venture_dashboard
-  - media_gallery
-  - product_cards
-company_name: Nuvear Tech Pte Ltd
-role: Founder & CEO
-start_date: 2024-06
+  - company_hero
+  - timeline
+company_name: Nuvear
+role: Founder & Director
+start_date: 2025-10
 end_date: null
