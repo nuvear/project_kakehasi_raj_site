@@ -28,8 +28,14 @@ if(id==='c2'){
  let start='',picks=[],cur=null,hist=[],busy=false
  const MAX=200
  // Chat models start their reply without the space, so add one before a word; punctuation joins as it is.
- const join=(t,k)=>!t||/^[\s,.;:!?)\]}'’”%]/.test(k)||/\s$/.test(t)?t+k:t+' '+k
- const text=()=>picks.reduce((t,k)=>join(t,k),start)
+ // Chat models start each reply without a leading space, so the lab decides whether the picked token
+ // starts a new word. With the tokenizer loaded, it joins the token on only if that makes fewer tokens
+ // (" mem" + "ories" becomes " memories"); otherwise, and for punctuation, it uses the obvious rule.
+ const join=(t,k)=>{if(!t||/^[\s,.;:!?)\]}'’”%]/.test(k)||/\s$/.test(t))return t+k
+  if(split&&/^[\p{L}\p{M}\p{N}]/u.test(k)&&/[\p{L}\p{M}\p{N}]$/u.test(t)){const tail=t.slice(-40);if(split(tail+k).length<split(tail+' '+k).length)return t+k}
+  return t+' '+k}
+ // picks holds the text each pick added, including any space, so the run never changes once written.
+ const text=()=>start+picks.join('')
  const dist=()=>{const T=+tr.value,c=[...cur.c,['everything else',cur.o]]
   if(T===0){const top=c.slice(0,-1).reduce((a,b)=>b[1]>a[1]?b:a);return c.map(x=>[x[0],x===top?100:0])}
   const w=c.map(x=>Math.pow(x[1]/100,1/T)),s=w.reduce((a,b)=>a+b);return c.map((x,i)=>[x[0],100*w[i]/s])}
@@ -38,7 +44,7 @@ if(id==='c2'){
   const c=j.candidates.map(x=>[x.token,x.probability]),sum=c.reduce((a,x)=>a+x[1],0)
   return{live:true,model:j.model,c,o:Math.max(0,Math.round((100-sum)*10)/10)}}
  const drawP=()=>{const T=+tr.value;pf.querySelector('.tv').textContent=T.toFixed(1);lv.hidden=sel.selectedIndex<P.length
-  sf.innerHTML=start?'<b>Text so far:</b> '+esc(start)+picks.map((k,i)=>{const t=picks.slice(0,i).reduce((a,x)=>join(a,x),start);return(join(t,k).length>t.length+k.length?' ':'')+'<mark>'+show(k)+'</mark>'}).join('')+(picks.length?' <small>('+picks.length+' token'+(picks.length===1?'':'s')+' picked)</small>':''):''
+  sf.innerHTML=start?'<b>Text so far:</b> '+esc(start)+'<span>'+picks.map(k=>'<mark style="margin:2px 0">'+show(k)+'</mark>').join('')+'</span>'+(picks.length?'<br><small>'+picks.length+' token'+(picks.length===1?'':'s')+' picked, each one a separate request to the model. ␣ marks a space that belongs to the token. A token without one, such as “ories” after “␣mem”, continues the word before it.</small>':''):''
   bP.disabled=busy||!cur;bU.disabled=busy||!picks.length;bR.disabled=busy||!picks.length
   if(!cur){pr.innerHTML=start?'':'<p>Type some text and press “Start”.</p>';pn.textContent='';return}
   pr.innerHTML='<p>Likelihood of each next token ('+(cur.live?'from '+esc(cur.model)+', live':'illustrative')+')</p><div role="list">'+dist().map(x=>'<div role="listitem" style="display:grid;grid-template-columns:minmax(6rem,9rem) 1fr;gap:.6rem;align-items:center;margin:.3rem 0"><span>'+(x[0]==='everything else'?'everything else':show(x[0]))+'</span><span><span style="display:inline-block;vertical-align:middle;height:.8rem;border-radius:4px;background:var(--blue,#2f6fde);width:'+(x[1]*0.7).toFixed(1)+'%"></span> '+x[1].toFixed(1)+'%</span></div>').join('')+'</div>'
@@ -53,7 +59,7 @@ if(id==='c2'){
   const t=join(text(),k)
   if(t.length>MAX){ls.textContent='The text has reached '+MAX+' characters, the limit for live mode. Press “Start over” to try again.';return}
   busy=true;ls.textContent=note+'Picked “'+k.trim()+'”. Asking the model for the next token…';drawP()
-  try{const n=await ask(t);hist.push(cur);picks.push(k);cur=n;ls.textContent=note+'Picked “'+k.trim()+'”. The model has scored the next token.'}
+  try{const n=await ask(t);hist.push(cur);picks.push(t.slice(text().length));cur=n;ls.textContent=note+'Picked “'+k.trim()+'”. The model has scored the next token.'}
   catch(e){ls.textContent=note+'Picked “'+k.trim()+'”, but '+((e&&e.message)||'live mode is not available right now.').replace(/^./,c=>c.toLowerCase())+' The first step still works without it.'}
   busy=false;drawP()}
  bU.onclick=()=>{if(!picks.length)return;picks.pop();cur=hist.pop();ls.textContent='';drawP()}
