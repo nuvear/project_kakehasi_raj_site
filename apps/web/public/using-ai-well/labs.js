@@ -10,7 +10,7 @@ if(id==='c2'){
   {t:'17 × 23 =',c:[[' 391',71],[' 381',12],[' 401',9],[' 361',4]],o:4,n:'The likeliest token here is also correct, but nothing was calculated (Chapter 11).'}
  ]
  lab.innerHTML='<form id="tok"><h3>1 · Text becomes tokens</h3><label>Type or paste any text<textarea rows="2" maxlength="600">The Toa Payoh alumni dinner is on Friday at 7pm.</textarea></label><p class="tstatus" role="status">Loading OpenAI’s o200k_base tokenizer (about 1 MB)…</p><div class="toks" aria-live="polite"></div></form>'+
- '<form id="pred"><h3>2 · The model predicts the next token</h3><label>Text so far<select style="display:block;width:100%">'+P.map(p=>'<option>'+esc(p.t)+'</option>').join('')+'<option>Your own text: ask a real model (live)</option></select></label><div class="live" hidden><label>Your text (up to 200 characters)<input maxlength="200" value="The ferry leaves at"></label><p><small>Live mode sends this text to OpenAI’s gpt-4o-mini, which returns its eight likeliest next tokens with their probabilities. Nothing else is sent, and nothing is stored by this book.</small></p><button type="button" class="ask">Ask the model</button><p class="lstatus" role="status"></p></div><label>Temperature: <b class="tv">1.0</b><input type="range" min="0" max="2" step="0.1" value="1"></label><div class="probs" aria-live="polite"></div><button type="button" class="pick">Pick the next token</button> <button type="button" class="clear">Clear picks</button><output class="picked"></output><p class="pnote"></p></form>'
+ '<form id="pred"><h3>2 · The model predicts the next token, again and again</h3><p>Pick a token and it is added to the text; then the model predicts the token after that. Repeating this one step is how every answer is written (Figure 2.3).</p><label>Start from<select style="display:block;width:100%">'+P.map(p=>'<option>'+esc(p.t)+'</option>').join('')+'<option>Your own text</option></select></label><div class="live" hidden><label>Your text (up to 200 characters)<input maxlength="200" value="The ferry leaves at"></label><button type="button" class="ask">Start</button></div><p><small>The first step of each example uses illustrative numbers, as in Figure 2.2. Every later step, and your own text, is live: the text so far is sent to OpenAI’s gpt-4o-mini, which returns its eight likeliest next tokens with their probabilities. Nothing else is sent, and nothing is stored by this book.</small></p><p class="sofar" aria-live="polite"></p><label>Temperature: <b class="tv">1.0</b><input type="range" min="0" max="2" step="0.1" value="1"></label><p><small>0 to 2 is the range OpenAI’s API accepts, the one live mode uses; Google’s Gemini API is the same. Anthropic’s Claude API uses 0 to 1. Chat apps set temperature for you.</small></p><div class="probs" aria-live="polite"></div><button type="button" class="pick">Pick the next token</button> <button type="button" class="undo">Undo</button> <button type="button" class="restart">Start over</button><p class="lstatus" role="status"></p><p class="pnote"></p></form>'
  const show=t=>esc(t).replaceAll(' ','␣'),words=t=>(t.match(/\S+/g)||[]).length
  // Fallback split if the tokenizer file cannot load: a space joins the word after it, as in Figure 2.1.
  const rough=t=>t.match(/ ?[\p{L}\p{M}]+| ?\p{N}{1,3}| ?[^\s\p{L}\p{N}]+|\s+/gu)||[]
@@ -23,31 +23,47 @@ if(id==='c2'){
  s.onload=()=>{split=window.UAWTokenizer.split;st.textContent='Split by OpenAI’s o200k_base tokenizer, the one used for Figure 2.1. Other models’ tokenizers split differently.';draw()}
  s.onerror=()=>{st.textContent='The tokenizer could not load, so this is an illustrative split: a space joins the word after it, and long numbers break into groups of three digits.';draw()}
  document.head.append(s)
- const pf=$('#pred'),sel=pf.querySelector('select'),tr=pf.querySelector('input[type=range]'),pr=pf.querySelector('.probs'),pk=pf.querySelector('.picked'),pn=pf.querySelector('.pnote')
- let tally={}
- let live=null
- const cur=()=>sel.selectedIndex<P.length?P[sel.selectedIndex]:live
- const dist=()=>{const p=cur(),T=+tr.value,c=[...p.c,['everything else',p.o]]
+ const pf=$('#pred'),sel=pf.querySelector('select'),tr=pf.querySelector('input[type=range]'),pr=pf.querySelector('.probs'),pn=pf.querySelector('.pnote'),sf=pf.querySelector('.sofar'),lv=pf.querySelector('.live'),ls=pf.querySelector('.lstatus'),bP=pf.querySelector('.pick'),bU=pf.querySelector('.undo'),bR=pf.querySelector('.restart')
+ // A run: the starting text, the tokens picked so far, and the likelihoods for the next token.
+ let start='',picks=[],cur=null,hist=[],busy=false
+ const MAX=200
+ // Chat models start their reply without the space, so add one before a word; punctuation joins as it is.
+ const join=(t,k)=>!t||/^[\s,.;:!?)\]}'’”%]/.test(k)||/\s$/.test(t)?t+k:t+' '+k
+ const text=()=>picks.reduce((t,k)=>join(t,k),start)
+ const dist=()=>{const T=+tr.value,c=[...cur.c,['everything else',cur.o]]
   if(T===0){const top=c.slice(0,-1).reduce((a,b)=>b[1]>a[1]?b:a);return c.map(x=>[x[0],x===top?100:0])}
   const w=c.map(x=>Math.pow(x[1]/100,1/T)),s=w.reduce((a,b)=>a+b);return c.map((x,i)=>[x[0],100*w[i]/s])}
- const drawP=()=>{const p=cur(),T=+tr.value;pf.querySelector('.tv').textContent=T.toFixed(1);lv.hidden=sel.selectedIndex<P.length
-  pf.querySelector('.pick').disabled=!p
-  if(!p){pr.innerHTML='<p>Type some text and press “Ask the model”.</p>';pn.textContent='';drawK();return}
-  pr.innerHTML='<p>Likelihood of each next token ('+(p.live?'from '+esc(p.model)+', live':'illustrative')+')</p><div role="list">'+dist().map(x=>'<div role="listitem" style="display:grid;grid-template-columns:minmax(6rem,9rem) 1fr;gap:.6rem;align-items:center;margin:.3rem 0"><span>'+(x[0]==='everything else'?'everything else':show(x[0]))+'</span><span><span style="display:inline-block;vertical-align:middle;height:.8rem;border-radius:4px;background:var(--blue,#2f6fde);width:'+(x[1]*0.7).toFixed(1)+'%"></span> '+x[1].toFixed(1)+'%</span></div>').join('')+'</div>'
-  pn.textContent=(p.live?'These are the model’s real probabilities for its first token. ':p.n+' ')+(T===0?'At temperature 0 the top token is always taken, so every run gives the same answer.':T<1?'Lower temperature makes the top token more likely.':T>1?'Higher temperature spreads the chances out, so unlikely tokens appear more often.':'At temperature 1 the likelihoods are used as they are.')+' A real model scores every token in its vocabulary, about 200,000 for o200k_base.'
-  drawK()}
- const drawK=()=>{const n=Object.values(tally).reduce((a,b)=>a+b,0);pk.innerHTML=n?'Picked '+n+' time'+(n===1?'':'s')+': '+Object.entries(tally).sort((a,b)=>b[1]-a[1]).map(x=>esc(x[0]==='everything else'?'something else':x[0].trim())+' '+x[1]).join(' · '):'Press “Pick the next token” a few times. Each pick is one run of the same question.'}
- pf.querySelector('.pick').onclick=()=>{const d=dist();let r=Math.random()*100,k=d[d.length-1][0];for(const x of d){if(r<x[1]){k=x[0];break}r-=x[1]}tally[k]=(tally[k]||0)+1;drawK()}
- pf.querySelector('.clear').onclick=()=>{tally={};drawK()}
- const lv=pf.querySelector('.live'),ls=pf.querySelector('.lstatus')
- pf.querySelector('.ask').onclick=async()=>{const t=lv.querySelector('input').value.trim();if(!t){ls.textContent='Type some text first.';return}
-  ls.textContent='Asking the model…'
-  try{const r=await fetch('/api/book/next-token',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t})}),j=await r.json()
-   if(!r.ok)throw new Error(j.error||'The model did not answer.')
-   const c=j.candidates.map(x=>[x.token,x.probability]),sum=c.reduce((a,x)=>a+x[1],0)
-   live={live:true,model:j.model,t,c,o:Math.max(0,Math.round((100-sum)*10)/10)};tally={};ls.textContent='Next tokens after: “'+t+'”';drawP()}
-  catch(e){ls.textContent=(e&&e.message)||'Live mode is not available right now. The examples above still work.'}}
- sel.onchange=()=>{tally={};drawP()};tr.oninput=drawP;pf.onsubmit=tf.onsubmit=e=>e.preventDefault();drawP()
+ const ask=async t=>{const r=await fetch('/api/book/next-token',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({text:t})}),j=await r.json().catch(()=>({}))
+  if(!r.ok)throw new Error(j.error||'The model did not answer.')
+  const c=j.candidates.map(x=>[x.token,x.probability]),sum=c.reduce((a,x)=>a+x[1],0)
+  return{live:true,model:j.model,c,o:Math.max(0,Math.round((100-sum)*10)/10)}}
+ const drawP=()=>{const T=+tr.value;pf.querySelector('.tv').textContent=T.toFixed(1);lv.hidden=sel.selectedIndex<P.length
+  sf.innerHTML=start?'<b>Text so far:</b> '+esc(start)+picks.map((k,i)=>{const t=picks.slice(0,i).reduce((a,x)=>join(a,x),start);return(join(t,k).length>t.length+k.length?' ':'')+'<mark>'+show(k)+'</mark>'}).join('')+(picks.length?' <small>('+picks.length+' token'+(picks.length===1?'':'s')+' picked)</small>':''):''
+  bP.disabled=busy||!cur;bU.disabled=busy||!picks.length;bR.disabled=busy||!picks.length
+  if(!cur){pr.innerHTML=start?'':'<p>Type some text and press “Start”.</p>';pn.textContent='';return}
+  pr.innerHTML='<p>Likelihood of each next token ('+(cur.live?'from '+esc(cur.model)+', live':'illustrative')+')</p><div role="list">'+dist().map(x=>'<div role="listitem" style="display:grid;grid-template-columns:minmax(6rem,9rem) 1fr;gap:.6rem;align-items:center;margin:.3rem 0"><span>'+(x[0]==='everything else'?'everything else':show(x[0]))+'</span><span><span style="display:inline-block;vertical-align:middle;height:.8rem;border-radius:4px;background:var(--blue,#2f6fde);width:'+(x[1]*0.7).toFixed(1)+'%"></span> '+x[1].toFixed(1)+'%</span></div>').join('')+'</div>'
+  pn.textContent=(cur.live?'These are the model’s real probabilities for the next token. ':cur.n+' ')+(T===0?'At temperature 0 the top token is always taken, so every run writes the same text.':T<1?'Lower temperature makes the top token more likely.':T>1?'Higher temperature spreads the chances out, so unlikely tokens appear more often. In a real model “everything else” is thousands of tokens, so its share grows much faster than shown here; near 2, output often turns to nonsense.':'At temperature 1 the likelihoods are used as they are.')+(picks.length?' Press “Start over” and pick again: above temperature 0 the text can come out differently each time, which is why “regenerate” gives a different answer.':' A real model scores every token in its vocabulary, about 200,000 for o200k_base.')}
+ const reset=()=>{hist=[];picks=[];ls.textContent=''
+  if(sel.selectedIndex<P.length){const p=P[sel.selectedIndex];start=p.t;cur=p}else{start='';cur=null}
+  drawP()}
+ bP.onclick=async()=>{const d=dist();let r=Math.random()*100,k=d[d.length-1][0];for(const x of d){if(r<x[1]){k=x[0];break}r-=x[1]}
+  let note=''
+  if(k==='everything else'){const l=d.slice(0,-1),s=l.reduce((a,x)=>a+x[1],0);r=Math.random()*s;k=l[l.length-1][0];for(const x of l){if(r<x[1]){k=x[0];break}r-=x[1]}
+   note='The pick landed on a token outside the list. This lab only knows the listed ones, so it picked again from those. '}
+  const t=join(text(),k)
+  if(t.length>MAX){ls.textContent='The text has reached '+MAX+' characters, the limit for live mode. Press “Start over” to try again.';return}
+  busy=true;ls.textContent=note+'Picked “'+k.trim()+'”. Asking the model for the next token…';drawP()
+  try{const n=await ask(t);hist.push(cur);picks.push(k);cur=n;ls.textContent=note+'Picked “'+k.trim()+'”. The model has scored the next token.'}
+  catch(e){ls.textContent=note+'Picked “'+k.trim()+'”, but '+((e&&e.message)||'live mode is not available right now.').replace(/^./,c=>c.toLowerCase())+' The first step still works without it.'}
+  busy=false;drawP()}
+ bU.onclick=()=>{if(!picks.length)return;picks.pop();cur=hist.pop();ls.textContent='';drawP()}
+ bR.onclick=()=>{if(sel.selectedIndex<P.length){reset();return}if(hist.length)cur=hist[0];hist=[];picks=[];ls.textContent='';drawP()}
+ lv.querySelector('.ask').onclick=async()=>{const t=lv.querySelector('input').value.replace(/\s+/g,' ').trim();if(!t){ls.textContent='Type some text first.';return}
+  busy=true;start=t;picks=[];hist=[];cur=null;ls.textContent='Asking the model…';drawP()
+  try{cur=await ask(t);ls.textContent='The model has scored the next token after your text.'}
+  catch(e){ls.textContent=(e&&e.message)||'Live mode is not available right now. The examples above still work.'}
+  busy=false;drawP()}
+ sel.onchange=reset;tr.oninput=drawP;pf.onsubmit=tf.onsubmit=e=>e.preventDefault();reset()
 }
 if(id==='c3'){
  const box=$('#selfintro');if(box){
